@@ -14,7 +14,7 @@ terraform {
 
   # Remote state — update bucket name after running setup_state.sh
   backend "s3" {
-    bucket         = "JAGGI_DEVOPS_PRO_1"
+    bucket         = "jaggi-devops-project1-tfstate"
     key            = "project1/terraform.tfstate"
     region         = "ap-south-1"
     dynamodb_table = "terraform-lock"
