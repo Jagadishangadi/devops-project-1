@@ -8,23 +8,24 @@
 set -e
 
 # ── EDIT THIS — must be globally unique ──────────────────────
-JAGGI_DEVOPS_PRO_1="yourname-devops-p1-tfstate"
-REGION="us-east-1"
+BUCKET_NAME="jaggi-devops-project1-tfstate"
+REGION="ap-south-1"
 # ─────────────────────────────────────────────────────────────
 
-echo "Creating S3 bucket: $JAGGI_DEVOPS_PRO_1"
+echo "Creating S3 bucket: $BUCKET_NAME"
 aws s3api create-bucket \
-  --bucket "$JAGGI_DEVOPS_PRO_1" \
-  --region "$REGION"
+  --bucket "$BUCKET_NAME" \
+  --region "$REGION" \
+  --create-bucket-configuration LocationConstraint="$REGION"
 
 echo "Enabling versioning..."
 aws s3api put-bucket-versioning \
-  --bucket "$JAGGI_DEVOPS_PRO_1" \
+  --bucket "$BUCKET_NAME" \
   --versioning-configuration Status=Enabled
 
 echo "Blocking all public access..."
 aws s3api put-public-access-block \
-  --bucket "$JAGGI_DEVOPS_PRO_1" \
+  --bucket "$BUCKET_NAME" \
   --public-access-block-configuration \
     "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"
 
@@ -39,5 +40,5 @@ aws dynamodb create-table \
 echo ""
 echo "✅  Done! Now:"
 echo "    1. Open terraform/main.tf"
-echo "    2. Replace REPLACE-WITH-YOUR-BUCKET-NAME with: $JAGGI_DEVOPS_PRO_1"
+echo "    2. Replace REPLACE-WITH-YOUR-BUCKET-NAME with: $BUCKET_NAME"
 echo "    3. Run: cd terraform && terraform init"
